@@ -1,0 +1,97 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+
+agent_docs/
+.vscode/
+test/
+# Build & bundle outputs
+dist/
+build/
+out/
+*.local
+
+# Cloudflare Pages & Wrangler artifacts
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# PowerShell scripts
+*.ps1
+
+# Logs & diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Testing & coverage
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+
+# TypeScript & bundler caches
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.vite/
+.cache/
+.parcel-cache/
+.next/
+.turbo/
+
+# Editor & IDE files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Windows & cross-platform OS junk
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Archives & temporary media
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.bak
+*.tmp
+*.temp

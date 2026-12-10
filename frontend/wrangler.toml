@@ -1,0 +1,11 @@
+name = "client-scope-workspace"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[services]]
+binding = "STAGE1"
+service = "my-first-worker"
+
+[[services]]
+binding = "STAGE2"
+service = "my-second-worker"
