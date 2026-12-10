@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { Brain, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';

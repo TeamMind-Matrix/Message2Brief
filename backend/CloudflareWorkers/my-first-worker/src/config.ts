@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 export const STAGE1_CONFIG = {
   MODEL: '@cf/google/gemma-4-26b-a4b-it',
   MAX_COMPLETION_TOKENS: 4096,

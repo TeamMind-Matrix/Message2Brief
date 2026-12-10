@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { useEffect, useRef, useState } from 'react';
 import { Modal } from '../components/ui/Modal';
 

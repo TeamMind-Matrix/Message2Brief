@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { Laptop, Moon, Palette, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { FONT_SIZE_OPTIONS, THEME_OPTIONS } from '../contexts/themeStore';

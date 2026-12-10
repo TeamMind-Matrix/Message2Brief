@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { ArrowUpRight, Check, ClipboardCopy, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { PriorityBadge } from '../components/PriorityBadge';

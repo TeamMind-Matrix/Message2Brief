@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { ArrowRight, Check, ClipboardCopy, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';

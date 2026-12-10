@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 export const STAGE2_CONFIG = {
   MODEL: '@cf/zai-org/glm-4.7-flash',
   MAX_COMPLETION_TOKENS: 4096,

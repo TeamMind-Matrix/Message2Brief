@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { Navigate, Route, Routes } from 'react-router';
 import { AgentPage } from './agent/AgentPage';
 import { NotificationsPage } from './agent/NotificationsPage';

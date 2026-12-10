@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { useContext } from 'react';
 import { useOutletContext } from 'react-router';
 import { ThemeContext, type ThemeContextValue } from '../contexts/themeStore';

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { AgentReport } from '../datamodels/agent';
 import { useProjects } from '../hooks/useAppContext';

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import type { AgentReport, ProposedTaskDraft } from '../datamodels/agent';
 import {
   TOUR_SAMPLE_MESSAGE,

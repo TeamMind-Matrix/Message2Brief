@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { ArrowLeft, ArrowRight, Compass, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useDemoTour } from './demoContextStore';

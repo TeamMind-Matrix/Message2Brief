@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { STAGE1_CONFIG, buildCorsHeaders } from './config';
 import { STAGE1_SKILLBOOK, type SerializedHistoryEntry } from './skills';
 import {

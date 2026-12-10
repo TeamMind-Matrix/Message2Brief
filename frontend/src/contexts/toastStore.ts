@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { createContext } from 'react';
 
 export type ToastVariant = 'info' | 'success' | 'warning' | 'error';

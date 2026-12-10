@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 interface Env {
   STAGE1: {
     fetch: (request: Request) => Promise<Response>;

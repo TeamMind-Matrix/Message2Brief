@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { STAGE2_CONFIG, buildCorsHeaders } from './config';
 import { STAGE2_SKILLBOOK } from './skills';
 import {

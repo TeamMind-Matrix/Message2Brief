@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { createContext, useContext } from 'react';
 import type { TourStep } from './tourSteps';
 

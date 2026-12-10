@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { createContext } from 'react';
 import type { AgentReport, ProposedTaskDraft } from './agent';
 import type { Project } from './project';

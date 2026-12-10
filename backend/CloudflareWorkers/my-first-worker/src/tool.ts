@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { STAGE1_CONFIG } from './config';
 import type { Stage1Report } from './skills';
 

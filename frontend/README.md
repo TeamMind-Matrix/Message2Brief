@@ -1,54 +1,113 @@
-# Client Scope Workspace
+# Message to Brief: Frontend
 
-A zero-auth, local-first React + TypeScript + Vite single-page application (SPA) built according to the specification in [agent_docs](./agent_docs/client_scope_workspace_frontend_agent_tasks_specification.md).
+The web app for Message to Brief. It is a React + TypeScript + Vite single-page app. Cloudflare Pages Functions serve the `/api/` routes and forward requests to the two Workers.
 
-It enables freelancers, agencies, and product leads to turn unstructured client emails, Slack threads, and transcripts into prioritized semantic buckets, executive scope briefs, clarifying questions, human-reviewed staged tasks, and a 4-stage Kanban tracking board.
+## Stack
 
----
+- React + TypeScript, built with Vite (`npm run build` outputs `dist/`)
+- React Router (`src/routes.tsx`)
+- Theme support via `ThemeContext` and `ThemeSwitcher`
+- `lucide-react` icons
+- Cloudflare Pages Functions (`functions/api/stage1.ts`, `functions/api/stage2.ts`)
 
-## Core Architecture & Scope
+## UI Design
 
-- **Screen 1 — Welcome / Project Hub (`/`)**:
-  - Lists locally persisted projects (`localStorage` key `client_scope_projects_v1`) or displays the *"It is quiet here"* empty state with optional sample project loading.
-  - Supports **+ Add New Project** modal creation and full-project **JSON Export / Import** (assigning fresh UUIDs on import to prevent collisions).
-- **Screen 2 — Project Workspace Shell (`/project/:projectId/*`)**:
-  - Collapsible sidebar + topbar with inline project rename, `N To Confirm` counter, theme switcher (`Light`, `Dark`, `System`), JSON export, and `+ New Task` modal.
-  - Strictly 4 workspace views:
-    1. **Dashboard (`dashboard`)**: 4 KPI cards, Latest Scope Brief, Priority Distribution, 4-Stage Breakdown, and pipeline shortcuts.
-    2. **Agent / Message Analyzer (`agent`)**: Stage 1 intake (with sample loader) producing 4 semantic priority buckets (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`), executive summary, detected risks, and copyable clarifying questions; Stage 2 pushes extracted tasks into isolated `"To Confirm"` staging.
-    3. **Saved History (`history`)**: Searchable chronological audit log of past `AgentReport` runs with raw message inspection, copyable questions, **Open in Agent**, and **Re-extract Tasks to Staging**.
-    4. **Tracking Boards (`board`)**: Separate **`Staging: To Confirm (From Agent)`** tray above a strict **4-stage Kanban board** (`BACKLOG`, `IN PROGRESS`, `CLIENT REVIEW`, `DONE`) with drag-and-drop and accessible stage-shift buttons.
+The interface is inspired by JetBrains IDEs and cloud consoles, so it should feel familiar to developers. It uses a left-hand navigation sidebar, tool-window-style panels, a main content area, and a floating toast stack for background activity.
 
----
+## Workspace Views
+
+| Route | View | Source |
+|---|---|---|
+| `/` | Projects | `welcome/WelcomePage.tsx`, `ProjectList.tsx`, `NewProjectModal.tsx` |
+| `/project/:id/dashboard` | Dashboard | `dashboard/DashboardPage.tsx` |
+| `/project/:id/agent` | Analyzer | `agent/AgentPage.tsx` |
+| `/project/:id/history` | Saved History | `history/HistoryPage.tsx` |
+| `/project/:id/board` | Tracking Board | `tracking-board/TrackingBoardPage.tsx` |
+| `/project/:id/notifications` | Notifications | `agent/NotificationsPage.tsx` |
+
+`[VERIFY]` route paths against `src/routes.tsx`.
+
+### Analyzer Components
+
+- **`MessageInputPanel`:** Paste a raw message, load a sample, or load the tour sample. Triggers Stage 1.
+- **`ReportPreviewPanel`:** Shows the Stage 1 brief and triggers Stage 2.
+- **`StagingTray`:** Holds tasks in `to_confirm` status. Edit, confirm one or all into the board, or discard.
+
+### Tracking Board Components
+
+- **`KanbanColumn`, `TaskCardItem`:** Board columns and task cards.
+- **`TaskEditorModal`:** Create and edit tasks.
+
+## Background Jobs
+
+Stage 1 and Stage 2 run as background jobs managed by `BackgroundJobsContext.tsx` and `backgroundJobsStore.ts` in `src/agent/`. The provider is mounted at the app root in `src/main.tsx`.
+
+- Jobs keep running when you move between workspace views.
+- Reasoning models can take a while, so the UI cycles through phase labels and shows a live elapsed timer in the Analyzer banner and in `BackgroundJobsToast.tsx`.
+- Closing a toast hides only that card. The job keeps running.
+- On completion or failure, the job is marked `unreadNotification: true`. This brings the toast back and updates the sidebar badge.
+- **Limit:** Closing or reloading the tab ends in-flight requests, because job state lives in memory.
+
+## Guided Demo Tour
+
+`src/demomode/` contains the onboarding tour: `DemoTourContext`, `TourOverlay`, `tourData.ts`, `tourSteps.ts`, and `demoContextStore.ts`. It highlights UI elements, loads a sample message, and advances when you perform the real action.
+
+## Local Persistence
+
+Project data is saved in the browser's `localStorage` through the models in `src/datamodels/` (`project.ts`, `task.ts`, `agent.ts`, `storage.ts`, `ProjectContext.tsx`). No external database is required. Use **Export JSON** to download a project snapshot.
 
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+cd frontend
+npm ci
+npm run dev        # Local dev server
+npm run build      # Output to dist/
+npm run preview    # Preview the production build
 ```
 
-### Scripts
+For end-to-end local testing, run both Workers as well (see `backend/README.md`).
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start Vite dev server |
-| `npm run build` | Run TypeScript check (`tsc -b`) and build `dist/` |
-| `npm run lint` | Run Oxlint across `src/` |
-| `npm run preview` | Preview production bundle |
+## Project Structure
 
----
-
-## Backend Analyzer Integration (`src/agent/apiClient.ts`)
-
-When `VITE_ANALYZER_API_URL` is unset, `apiClient.ts` uses a built-in deterministic heuristic analyzer and task extractor so the full workflow works offline.
-
-To connect a backend analyzer service, create `.env.local` (see `.env.example`):
-
-```env
-VITE_ANALYZER_API_URL=http://localhost:8000
+```
+frontend/
+├── functions/api/
+│   ├── stage1.ts            # Forwards to STAGE1 via Service Binding
+│   └── stage2.ts            # Forwards to STAGE2 via Service Binding
+├── public/
+│   ├── favicon.svg          # Custom favicon
+│   └── icons.svg
+├── src/
+│   ├── agent/               # Analyzer, background jobs, notifications, staging
+│   ├── components/          # WorkspaceLayout, PriorityBadge, ThemeSwitcher, ui/
+│   ├── contexts/            # Theme and toast contexts and stores
+│   ├── dashboard/           # Dashboard page and KPI cards
+│   ├── datamodels/          # Project, task, agent, and storage models
+│   ├── demomode/            # Guided tour
+│   ├── history/             # Saved report history
+│   ├── styles/              # global.css, tokens.css
+│   ├── tracking-board/      # Kanban board and task editor
+│   ├── welcome/             # Project list and creation
+│   ├── main.tsx
+│   └── routes.tsx
+├── wrangler.toml            # Pages config and bindings
+├── vite.config.ts
+└── package.json
 ```
 
-Expected endpoints:
-- `POST /analyze` `{ message: string }` → `AgentReport`
-- `POST /generate-tasks` `{ rawMessage: string, report: AgentReport }` → `{ tasks: ProposedTaskDraft[] }`
+## Deploying to Cloudflare Pages
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name=messagetobrief --branch=main --commit-dirty=true
+```
+
+Confirm that `STAGE1` and `STAGE2` are bound in the Pages project settings `[VERIFY the dashboard path]`.
+
+## Troubleshooting
+
+- **`/api/*` returns errors:** Check that both Service Bindings exist and that the target Workers are deployed.
+- **Jobs disappear after reload:** Expected. Jobs live in memory and cannot be resumed.
+- **Projects missing:** `localStorage` is per browser and per origin. Export JSON to back up your data.
+- **Old UI after deploy:** Hard-refresh the page or clear the site cache.

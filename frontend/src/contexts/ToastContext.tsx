@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { useCallback, useState, type ReactNode } from 'react';
 import { ToastContext, type ToastItem } from './toastStore';
 

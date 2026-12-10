@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import type { Project } from './project';
 
 export const STORAGE_KEY = 'client_scope_projects_v1';

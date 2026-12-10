@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 export interface SerializedHistoryEntry {
   seq: number;
   createdAt: string;

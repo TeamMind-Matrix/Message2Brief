@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { Check, CheckCheck, ShieldCheck, Trash2 } from 'lucide-react';
 import { EmptyState } from '../components/ui/EmptyState';
 import { PriorityBadge } from '../components/PriorityBadge';

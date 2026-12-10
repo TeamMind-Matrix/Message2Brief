@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 export type Priority = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
 export type BoardStage = 'backlog' | 'in_progress' | 'client_review' | 'done';
 export type TaskStatus = 'to_confirm' | BoardStage;

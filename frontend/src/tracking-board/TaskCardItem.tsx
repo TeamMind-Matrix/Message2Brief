@@ -1,3 +1,5 @@
+// Copyright (c) 2026 TeamMind-Matrix. Licensed under GNU AGPLv3.
+
 import { useDraggable } from '@dnd-kit/core';
 import { ArrowLeft, ArrowRight, Edit3 } from 'lucide-react';
 import { PriorityBadge } from '../components/PriorityBadge';
